@@ -346,6 +346,17 @@ Anthropic released Claude Fable 5.2 (`claude-fable-5-2`) on 2026-11-09, billed a
 https://www.anthropic.com/claude-fable-and-mythos-5-2. The "Models in use" table and the steps
 that name the planning model now say Fable 5.2. Its role is unchanged: long-range plans only.
 
+## No default worker model (2026-11-16)
+
+An orchestrating session sent a three-package build out on one model and effort, the judgment tier at
+its middle level, although two of the packages were checkable (a spec-frozen scaffold whose tests were
+its answer key, and rate tables built from published rows). The source was a line in the private
+routing notes calling that tier "the default worker", written in from a remark the owner had made
+mid-run to change one run's effort, not as a default over the effort split. The owner's verdict: a
+blanket default defeats the point of the ladder. The "Models in use" table no longer names a default
+worker, model-selection principle 6 says every package is routed on its own row, and the workspace's spawn check
+now blocks a brief once when it names no row or the spawn does not fit it.
+
 ## What has stayed constant
 
 The cost gate has outranked every model-choice rule since 2026-06-15. Judgment, taste, and
