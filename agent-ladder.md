@@ -4,7 +4,7 @@
 
 Choose the narrowest execution layer that can do the work reliably while preserving judgment in the session that owns the task.
 
-## Models in use (as of 2026-11-16)
+## Models in use (as of 2026-11-28)
 
 A change to this table changes the ladder; the steps below name these models where the choice depends on them.
 
@@ -13,6 +13,7 @@ A change to this table changes the ladder; the steps below name these models whe
 | Claude Opus 5.5 | `claude-opus-5-5` | Leads every session and orchestrates: briefs, spawns, review, integration, release. Worker, at medium effort, for packages whose output is a verdict or judgment (principle 6); there is no default worker model |
 | Claude Fable 5.2 | `claude-fable-5-2` | Writes long-range (multi-phase) plans only, called as a helper. Never leads a session or spawns workers |
 | Claude Sonnet 5.5 | `claude-sonnet-5-5` | Workers for bulk, checkable packages whose answer key exists before the worker starts (principle 7) |
+| Claude Opus 4.6 | `claude-opus-4-6` | The deslop wording pass on any output document (a rewrite that strips the generated-text accent, or a first draft in a person's voice). Run headless as `claude -p --model claude-opus-4-6 --tools "" --safe-mode` with the writing rules in the prompt file; the session then checks the result against the source for lost facts |
 | Claude Haiku 4.5 | `claude-haiku-4-5-20251001` | Not used for real work (principle 5; `hooks/model_gate.ps1` refuses it) |
 | Sol 6.1 (Codex) | `gpt-6.1-sol` | Read-only second reader: audits plans and finished work, low effort unless named |
 

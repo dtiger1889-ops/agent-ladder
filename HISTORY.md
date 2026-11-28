@@ -357,6 +357,14 @@ blanket default defeats the point of the ladder. The "Models in use" table no lo
 worker, model-selection principle 6 says every package is routed on its own row, and the workspace's spawn check
 now blocks a brief once when it names no row or the spawn does not fit it.
 
+## An older model for wording passes (2026-11-28)
+
+The workspace's personal-voice skill already sent every first draft to Claude Opus 4.6, because the
+newer models wrote long and flat in that voice. The owner asked for the same route on every deslop
+wording pass, for any output document, not only text in their own voice. The "Models in use" table
+gained an Opus 4.6 row. It runs headless with no tools and no workspace instructions loaded, so the
+prompt file carries the writing rules, and the orchestrating session checks the rewrite for lost facts.
+
 ## What has stayed constant
 
 The cost gate has outranked every model-choice rule since 2026-06-15. Judgment, taste, and
