@@ -371,10 +371,12 @@ Claude Opus 5.6 and Claude Sonnet 5.6 replaced the 5.5 versions in the "Models i
 switch was late: the owner had meant to be on Opus 5.6 for days, but the user settings still pinned
 new sessions to Opus 5.5 through the `ANTHROPIC_MODEL` environment setting, which outranks the saved
 `/model` choice. Three changes followed. The retired version is now listed under `deniedModels` in
-Claude Code's machine-level settings, so no launch, resumed session or helper can run it. A
-session-start check compares the pinned model with the newest one in the public model docs and says
-so until the owner switches or postpones; it never switches by itself. Rules and launch scripts say
-"Opus" or use the `opus` alias, so the version number lives in one settings line and one table.
+Claude Code's machine-level settings, so no launch, resumed session or helper on that computer runs
+it (cloud sessions do not read that file). A session-start check compares the pinned model with the
+newest one in the public model docs and says so until the owner switches or postpones; it never
+switches by itself. Rules and launch scripts say "Opus" or use the `opus` alias, and
+`ANTHROPIC_DEFAULT_OPUS_MODEL` holds that alias at the tested version, so helpers do not move to a
+new release early.
 
 ## What has stayed constant
 
