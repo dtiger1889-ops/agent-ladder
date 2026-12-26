@@ -365,6 +365,17 @@ wording pass, for any output document, not only text in their own voice. The "Mo
 gained an Opus 4.6 row. It runs headless with no tools and no workspace instructions loaded, so the
 prompt file carries the writing rules, and the orchestrating session checks the rewrite for lost facts.
 
+## A default that outlived its model (2026-12-26)
+
+Claude Opus 5.6 and Claude Sonnet 5.6 replaced the 5.5 versions in the "Models in use" table. The
+switch was late: the owner had meant to be on Opus 5.6 for days, but the user settings still pinned
+new sessions to Opus 5.5 through the `ANTHROPIC_MODEL` environment setting, which outranks the saved
+`/model` choice. Three changes followed. The retired version is now listed under `deniedModels` in
+Claude Code's machine-level settings, so no launch, resumed session or helper can run it. A
+session-start check compares the pinned model with the newest one in the public model docs and says
+so until the owner switches or postpones; it never switches by itself. Rules and launch scripts say
+"Opus" or use the `opus` alias, so the version number lives in one settings line and one table.
+
 ## What has stayed constant
 
 The cost gate has outranked every model-choice rule since 2026-06-15. Judgment, taste, and

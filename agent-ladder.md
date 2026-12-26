@@ -4,15 +4,15 @@
 
 Choose the narrowest execution layer that can do the work reliably while preserving judgment in the session that owns the task.
 
-## Models in use (as of 2026-11-28)
+## Models in use (as of 2026-12-26)
 
 A change to this table changes the ladder; the steps below name these models where the choice depends on them.
 
 | Model | Model id | Role in the ladder |
 |---|---|---|
-| Claude Opus 5.5 | `claude-opus-5-5` | Leads every session and orchestrates: briefs, spawns, review, integration, release. Worker, at medium effort, for packages whose output is a verdict or judgment (principle 6); there is no default worker model |
+| Claude Opus 5.6 | `claude-opus-5-6` | Leads every session and orchestrates: briefs, spawns, review, integration, release. Worker, at medium effort, for packages whose output is a verdict or judgment (principle 6); there is no default worker model |
 | Claude Fable 5.2 | `claude-fable-5-2` | Writes long-range (multi-phase) plans only, called as a helper. Never leads a session or spawns workers |
-| Claude Sonnet 5.5 | `claude-sonnet-5-5` | Workers for bulk, checkable packages whose answer key exists before the worker starts (principle 7) |
+| Claude Sonnet 5.6 | `claude-sonnet-5-6` | Workers for bulk, checkable packages whose answer key exists before the worker starts (principle 7) |
 | Claude Opus 4.6 | `claude-opus-4-6` | The deslop wording pass on any output document (a rewrite that strips the generated-text accent, or a first draft in a person's voice). Run headless as `claude -p --model claude-opus-4-6 --tools "" --safe-mode` with the writing rules in the prompt file; the session then checks the result against the source for lost facts |
 | Claude Haiku 4.5 | `claude-haiku-4-5-20251001` | Not used for real work (principle 5; `hooks/model_gate.ps1` refuses it) |
 | Sol 6.1 (Codex) | `gpt-6.1-sol` | Read-only second reader: audits plans and finished work, low effort unless named |
@@ -42,7 +42,7 @@ Keep these with the judgment tier, the strongest model that owns the session (wh
 
 Usually the judgment tier owns the session and delegates bounded work down to cheaper workers (steps 3 and 4). It can also be called up into a cheaper session at fixed points (step 5). In both shapes the judgment tier's verdict stands, not the executing session's. Delegation can perform bounded work, but it does not transfer responsibility for the result.
 
-The judgment tier is not automatically the most expensive model on offer. When the top model costs several times the tier below it, and that tier is strong enough to brief, review, and release, the tier below owns the session and does the orchestration. The top model is called in as a helper for one package only: the long-range plan, meaning the multi-phase plan or spec the session then carries out. It does not run sessions or spawn workers. The orchestrating session edits inline only for small one-off fixes and sends everything else to workers. Today that means Claude Opus 5.5 owns the session and orchestrates, and Claude Fable 5.2 writes long-range plans only.
+The judgment tier is not automatically the most expensive model on offer. When the top model costs several times the tier below it, and that tier is strong enough to brief, review, and release, the tier below owns the session and does the orchestration. The top model is called in as a helper for one package only: the long-range plan, meaning the multi-phase plan or spec the session then carries out. It does not run sessions or spawn workers. The orchestrating session edits inline only for small one-off fixes and sends everything else to workers. Today that means Claude Opus 5.6 owns the session and orchestrates, and Claude Fable 5.2 writes long-range plans only.
 
 ### 3. Add a planning lead only for genuinely multi-layer work
 
